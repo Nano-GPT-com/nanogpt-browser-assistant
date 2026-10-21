@@ -613,7 +613,10 @@
       // Create floating icon
       const floatingIcon = document.createElement('div');
       floatingIcon.id = 'floating-nanogpt-icon';
-      floatingIcon.innerHTML = `<img src="${logoUrl}" alt="NanoGPT">`;
+      const logo = document.createElement('img');
+      logo.src = logoUrl;
+      logo.alt = 'NanoGPT';
+      floatingIcon.appendChild(logo);
 
       document.body.appendChild(floatingIcon);
 

@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const item = document.createElement('div');
       item.className = 'blacklist-item';
       item.innerHTML = `
-        <span>${domain}</span>
+        <span></span>
         <button class="blacklist-remove" title="Remove site">
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -57,6 +57,8 @@ document.addEventListener('DOMContentLoaded', () => {
           </svg>
         </button>
       `;
+
+      item.querySelector('span').textContent = domain;
 
       item.querySelector('button').addEventListener('click', () => {
         const updatedBlacklist = blacklist.filter(d => d !== domain);
